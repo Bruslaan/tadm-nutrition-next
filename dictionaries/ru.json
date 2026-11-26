@@ -12,6 +12,10 @@
   "taxes": "Налоги",
   "addToCart": "Добавить в корзину",
   "addShort": "Добавить",
+  "stock": {
+    "soldOut": "Распродано",
+    "backSoon": "Скоро снова в наличии"
+  },
   "productPageTitle": "Получите свой tadm",
   "toCheckout": "Перейти к оформлению",
   "hero": {

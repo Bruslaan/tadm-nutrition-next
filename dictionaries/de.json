@@ -13,6 +13,10 @@
   "shopNow": "Jetzt bestellen",
   "addToCart": "In den Warenkorb",
   "addShort": "Hinzufügen",
+  "stock": {
+    "soldOut": "Ausverkauft",
+    "backSoon": "Bald wieder verfügbar"
+  },
   "productPageTitle": "Hol dir dein tadm",
   "hero": {
     "title": "Lebenswichtige Nährstoffe für dein Gehirn",

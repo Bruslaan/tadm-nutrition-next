@@ -12,6 +12,10 @@
   "taxes": "Податки",
   "addToCart": "Додати до кошика",
   "addShort": "Додати",
+  "stock": {
+    "soldOut": "Розпродано",
+    "backSoon": "Незабаром знову в наявності"
+  },
   "productPageTitle": "Отримайте свій tadm",
   "toCheckout": "Перейти до оформлення",
   "hero": {

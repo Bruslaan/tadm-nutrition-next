@@ -8,6 +8,7 @@ import { Product, ProductVariant } from 'lib/shopify/types';
 import { useActionState } from 'react';
 import { useDictionary } from '../../app/DictProvider';
 import { useCart } from './cart-context';
+import { isStoreSoldOut } from '../../lib/store-status';
 
 function SubmitButton({
   availableForSale,
@@ -21,10 +22,10 @@ function SubmitButton({
     'relative flex w-full items-center justify-center rounded-xl bg-black p-4 tracking-wide text-white';
   const disabledClasses = 'cursor-not-allowed opacity-60 hover:opacity-60';
 
-  if (!availableForSale) {
+  if (isStoreSoldOut || !availableForSale) {
     return (
       <button disabled className={clsx(buttonClasses, disabledClasses)}>
-        Out Of Stock
+        {(dictionary as { stock?: { soldOut?: string } }).stock?.soldOut ?? 'Out Of Stock'}
       </button>
     );
   }

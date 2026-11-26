@@ -165,7 +165,12 @@ export default async function HomePage({ params }: { params: Promise<{ lang: 'en
       <HeroSection title={dict.hero.title} subtitle={dict.hero.subtitle} />
 
       {/* Products early - let users see what we sell immediately */}
-      <ThreeItemGrid title={dict.products.title} lang={lang} />
+      <ThreeItemGrid
+        title={dict.products.title}
+        lang={lang}
+        soldOutLabel={dict.stock.soldOut}
+        backSoonLabel={dict.stock.backSoon}
+      />
 
       {/* Expert testimonials - authority proof */}
       <ExpertsCarusell

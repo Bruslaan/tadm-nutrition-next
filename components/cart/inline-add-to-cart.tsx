@@ -6,6 +6,7 @@ import { Product } from 'lib/shopify/types';
 import { useActionState } from 'react';
 import { useDictionary } from '../../app/DictProvider';
 import { useCart } from './cart-context';
+import { isStoreSoldOut } from '../../lib/store-status';
 
 export function InlineAddToCart({ product }: { product: Product }) {
   const { addCartItem } = useCart();
@@ -13,6 +14,16 @@ export function InlineAddToCart({ product }: { product: Product }) {
   const [, formAction] = useActionState(addItem, null);
   const variant = product.variants[0]!;
   const actionWithVariant = formAction.bind(null, variant.id);
+  const stock = (dictionary as { stock?: { soldOut?: string; backSoon?: string } }).stock;
+
+  if (isStoreSoldOut || !product.availableForSale) {
+    return (
+      <div className="rounded-lg bg-orange-100 px-3 py-2 text-center text-sm font-semibold text-orange-950">
+        <span className="block">{stock?.soldOut ?? 'Sold out'}</span>
+        <span className="block text-xs font-medium">{stock?.backSoon ?? 'Back soon'}</span>
+      </div>
+    );
+  }
 
   return (
     <form

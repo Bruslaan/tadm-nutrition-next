@@ -14,6 +14,10 @@
   "taxes": "Taxes",
   "addToCart": "Add To Cart",
   "addShort": "Add",
+  "stock": {
+    "soldOut": "Sold out",
+    "backSoon": "Back soon"
+  },
   "productPageTitle": "Get your tadm",
   "toCheckout": "Proceed to Checkout",
   "hero": {

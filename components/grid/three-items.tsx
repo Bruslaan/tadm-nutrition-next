@@ -2,6 +2,7 @@ import { InlineAddToCart } from 'components/cart/inline-add-to-cart';
 import { GridTileImage } from 'components/grid/tile';
 import { getCollectionProducts } from 'lib/shopify';
 import type { Product } from 'lib/shopify/types';
+import { isStoreSoldOut } from 'lib/store-status';
 import Link from 'next/link';
 
 function ThreeItemGridItem({
@@ -10,7 +11,9 @@ function ThreeItemGridItem({
   priority,
   oldPrice,
   lang,
-  recommended
+  recommended,
+  soldOutLabel,
+  backSoonLabel
 }: {
   item: Product;
   size: 'full' | 'half';
@@ -18,6 +21,8 @@ function ThreeItemGridItem({
   oldPrice?: number;
   lang: string;
   recommended?: boolean;
+  soldOutLabel: string;
+  backSoonLabel: string;
 }) {
   return (
     <div
@@ -47,6 +52,12 @@ function ThreeItemGridItem({
           }}
         />
       </Link>
+      {isStoreSoldOut && (
+        <div className="absolute top-4 right-4 z-10 rounded-lg bg-orange-500 px-3 py-2 text-right text-sm font-bold text-white shadow-lg">
+          <span className="block">{soldOutLabel}</span>
+          <span className="block text-xs font-medium">{backSoonLabel}</span>
+        </div>
+      )}
       <div className="absolute inset-x-0 -bottom-3 z-10 flex justify-center transition-opacity duration-300 md:opacity-0 md:group-hover:opacity-100">
         <InlineAddToCart product={item} />
       </div>
@@ -54,7 +65,17 @@ function ThreeItemGridItem({
   );
 }
 
-export async function ThreeItemGrid({ title, lang }: { title: string; lang: string }) {
+export async function ThreeItemGrid({
+  title,
+  lang,
+  soldOutLabel,
+  backSoonLabel
+}: {
+  title: string;
+  lang: string;
+  soldOutLabel: string;
+  backSoonLabel: string;
+}) {
   let homepageItems: Product[] = [];
 
   try {
@@ -92,6 +113,8 @@ export async function ThreeItemGrid({ title, lang }: { title: string; lang: stri
               oldPrice={oldPrices[index]}
               lang={lang}
               recommended={index === 1}
+              soldOutLabel={soldOutLabel}
+              backSoonLabel={backSoonLabel}
             />
           ))}
         </div>

@@ -5,6 +5,7 @@ import { ProductProvider } from '../../../../components/product/product-context'
 import { HIDDEN_PRODUCT_TAG } from '../../../../lib/constants';
 import { getProduct, getProductRecommendations } from '../../../../lib/shopify';
 import DynamicProductPage from '../../../../components/dynamicProductPage';
+import { isStoreSoldOut } from '../../../../lib/store-status';
 
 const baseUrl = 'https://www.tadm-nutrition.com';
 
@@ -95,7 +96,7 @@ export default async function ProductPage(props: {
     },
     offers: {
       '@type': 'AggregateOffer',
-      availability: product.availableForSale
+      availability: !isStoreSoldOut && product.availableForSale
         ? 'https://schema.org/InStock'
         : 'https://schema.org/OutOfStock',
       priceCurrency: product.priceRange.minVariantPrice.currencyCode,
